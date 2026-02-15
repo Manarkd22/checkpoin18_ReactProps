@@ -1,0 +1,113 @@
+
+.player-card {
+  width: 280px;
+  margin: 14px;
+  border-radius: 14px;
+  overflow: visible;
+  background: linear-gradient(180deg, #ffffffee, #f4f9ff);
+  box-shadow: 0 10px 30px rgba(11,59,102,0.06);
+  transition: transform 320ms cubic-bezier(.2,.9,.3,1), box-shadow 320ms ease;
+  will-change: transform;
+  animation: fadeInUp 520ms ease both;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+
+.player-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 28px 60px rgba(11,59,102,0.14);
+  border-image: linear-gradient(90deg,#ffd54a,#ff6b35) 1;
+}
+
+.player-img {
+  width: calc(100% - 24px);
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  margin: 12px;
+  border-radius: 10px;
+  transition: transform 420ms cubic-bezier(.2,.9,.3,1), box-shadow 420ms ease;
+  box-shadow: 0 8px 20px rgba(11,59,102,0.06);
+}
+
+.player-card:hover .player-img {
+  transform: scale(1.08) translateY(-4px);
+  box-shadow: 0 18px 40px rgba(11,59,102,0.12);
+}
+
+.player-body {
+  padding: 10px 16px 18px;
+}
+
+.player-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-align: center;
+  color: #07223a;
+}
+
+.player-info {
+  color: #444;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+
+.players-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+  padding: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.player-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(90deg,#ff6b35,#ffd54a);
+  color: #081c2b;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 20px rgba(255,107,53,0.14);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card,
+  .player-img {
+    transition: none !important;
+    animation: none !important;
+  }
+}
